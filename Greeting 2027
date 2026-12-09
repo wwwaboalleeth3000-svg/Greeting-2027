@@ -1,1 +1,829 @@
-Greeting 2027
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بطاقة معايدة خاصة لعام 2027 ✨</title>
+    <!-- تحميل خط Tajawal و Cairo من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'Cairo', 'sans-serif'],
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        midnight: '#060918',
+                        deepblue: '#0d1538',
+                        gold: {
+                            100: '#fef9c3',
+                            300: '#fde047',
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 2.5s infinite',
+                        'spin-slow': 'spin 12s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { boxShadow: '0 0 20px rgba(250, 204, 21, 0.3)' },
+                            '50%': { boxShadow: '0 0 40px rgba(250, 204, 21, 0.7)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* تنسيقات مخصصة للتأثيرات البصرية والزجاجية */
+        body {
+            background: radial-gradient(ellipse at bottom, #111c44 0%, #050711 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #ffffff;
+            user-select: none;
+        }
+
+        /* خلفية الكانفاس للألعاب النارية والنجوم */
+        #fireworks-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* تأثير الزجاج الفاخر */
+        .glass-card {
+            background: rgba(13, 21, 56, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(250, 204, 21, 0.25);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        /* تدرج ذهبي للنصوص */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #fef08a 0%, #eab308 50%, #ca8a04 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* زر ذهبي فاخر */
+        .btn-gold {
+            background: linear-gradient(135deg, #facc15 0%, #ca8a04 100%);
+            color: #060918;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-gold:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 10px 25px -5px rgba(234, 179, 8, 0.5);
+        }
+        .btn-gold:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        /* تأثير الظرف التفاعلي */
+        .envelope-wrapper {
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        .envelope-card {
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .envelope-wrapper:hover .envelope-card {
+            transform: scale(1.05) rotate(-1deg);
+        }
+
+        /* شريط تمرير مخصص */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060918;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ca8a04;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="relative flex flex-col items-center justify-center p-4 sm:p-6">
+
+    <!-- كانفاس الألعاب النارية والنجوم والقصاصات -->
+    <canvas id="fireworks-canvas"></canvas>
+
+    <!-- زر التحكم بالصوت في الزاوية العلوية -->
+    <button id="sound-toggle" aria-label="تبديل الصوت" class="fixed top-4 left-4 z-50 glass-card p-3 rounded-full text-gold-400 hover:text-gold-300 transition-all shadow-lg flex items-center gap-2 text-sm">
+        <span id="sound-icon">🔊</span>
+        <span class="hidden sm:inline font-medium">الصوت مفعّل</span>
+    </button>
+
+    <!-- تلميح تفاعلي للنقر في أي مكان -->
+    <div class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 pointer-events-none text-xs sm:text-sm text-gold-300/70 bg-midnight/60 px-4 py-1.5 rounded-full border border-gold-500/20 backdrop-blur-sm">
+        ✨ انقر في أي مكان في السماء لإطلاق الألعاب النارية!
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 1. شاشة الترحيب الأولية (الظرف المغلق) -->
+    <!-- ========================================================= -->
+    <main id="welcome-screen" class="relative z-20 w-full max-w-lg mx-auto text-center transition-all duration-700">
+        <div class="envelope-wrapper animate-float" onclick="openGreetingCard()">
+            <div class="glass-card rounded-3xl p-8 sm:p-12 relative overflow-hidden animate-pulse-glow border-2 border-gold-400/40">
+                <!-- زخارف زوايا -->
+                <div class="absolute top-3 right-3 w-8 h-8 border-t-2 border-r-2 border-gold-400/60 rounded-tr-xl"></div>
+                <div class="absolute top-3 left-3 w-8 h-8 border-t-2 border-l-2 border-gold-400/60 rounded-tl-xl"></div>
+                <div class="absolute bottom-3 right-3 w-8 h-8 border-b-2 border-r-2 border-gold-400/60 rounded-br-xl"></div>
+                <div class="absolute bottom-3 left-3 w-8 h-8 border-b-2 border-l-2 border-gold-400/60 rounded-bl-xl"></div>
+
+                <!-- أيقونة الظرف الفاخرة (SVG) -->
+                <div class="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-gold-400/20 to-gold-600/10 rounded-full flex items-center justify-center border border-gold-400/40 shadow-inner">
+                    <svg class="w-12 h-12 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                    </svg>
+                </div>
+
+                <span class="inline-block px-4 py-1 rounded-full bg-gold-500/10 border border-gold-400/30 text-gold-300 text-xs sm:text-sm font-semibold mb-4">
+                    دعوة احتفالية خاصة • 2027
+                </span>
+
+                <h1 class="text-2xl sm:text-4xl font-extrabold font-cairo mb-3 leading-snug">
+                    وصلتك بطاقة معايدة خاصة لعام <span class="text-gold-gradient">2027! ✨</span>
+                </h1>
+
+                <p id="welcome-recipient-hint" class="text-gray-300 text-base sm:text-lg mb-8">
+                    هناك رسالة مفاجأة بانتظارك بالداخل...
+                </p>
+
+                <button type="button" class="btn-gold font-bold text-lg px-8 py-4 rounded-2xl shadow-xl inline-flex items-center gap-3">
+                    <span>افتح البطاقة الآن</span>
+                    <span class="text-xl">💌</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- 2. محتوى بطاقة المعايدة الرئيسية (تظهر بعد الفتح) -->
+    <!-- ========================================================= -->
+    <section id="card-screen" class="hidden relative z-20 w-full max-w-2xl mx-auto my-6 space-y-6 opacity-0 transition-all duration-700 transform translate-y-6">
+        
+        <!-- البطاقة الأساسية -->
+        <div class="glass-card rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden">
+            <!-- شريط علوي زخرفي -->
+            <div class="flex items-center justify-center gap-2 text-gold-400 text-sm font-bold tracking-wider mb-4">
+                <span>✦</span>
+                <span>كل عام وأنت بخير</span>
+                <span>✦</span>
+            </div>
+
+            <!-- الرقم الضخم 2027 -->
+            <div class="relative inline-block my-2">
+                <h2 class="text-6xl sm:text-8xl font-black font-cairo text-gold-gradient tracking-tight drop-shadow-lg">
+                    2027
+                </h2>
+                <span class="absolute -top-2 -left-6 text-2xl sm:text-3xl animate-bounce">🎆</span>
+                <span class="absolute -bottom-1 -right-6 text-2xl sm:text-3xl animate-pulse">✨</span>
+            </div>
+
+            <!-- اسم المستلم -->
+            <h3 class="text-2xl sm:text-3xl font-bold mt-4 mb-4 text-white">
+                صديقي الغالي <span id="display-name" class="text-gold-400 underline decoration-gold-500/40 underline-offset-8">يا هبة من الله</span>،
+            </h3>
+
+            <!-- نص رسالة المعايدة -->
+            <div class="bg-midnight/50 border border-gold-500/20 rounded-2xl p-5 sm:p-6 my-6 text-right sm:text-center relative">
+                <p id="display-message" class="text-gray-100 text-base sm:text-xl leading-relaxed font-medium">
+                    مع بداية عام 2027، حبيت أكون أول من يهنّيك ويدعيلك بسنة مليانة فرح، نجاح، راحة بال، وضحكات ما بتنتهي! وجودك بحياتي هو أحلى نعمة، ويا رب تكون هالسنة فاتحة خير وتحقيق لكل أحلامك وطموحاتك. كل عام وأنت بألف خير! 🥂🌟
+                </p>
+                <div id="sender-badge" class="hidden mt-4 pt-3 border-t border-gold-500/15 text-sm text-gold-300 font-semibold">
+                    — مُرسلة بكل محبة من: <span id="display-sender"></span> ❤️
+                </div>
+            </div>
+
+            <!-- حقل سريع لتغيير الاسم إذا دخل المستخدم بدون رابط مخصص -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-2 max-w-md mx-auto mb-6">
+                <input type="text" id="quick-name-input" placeholder="اكتب اسمك لتظهر بطاقتك الخاصة..." 
+                    class="w-full bg-midnight/70 border border-gold-400/30 rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-gold-400 transition">
+                <button onclick="applyQuickName()" class="w-full sm:w-auto whitespace-nowrap bg-gold-500/20 hover:bg-gold-500/30 text-gold-300 border border-gold-400/40 font-semibold px-4 py-2.5 rounded-xl text-sm transition">
+                    تحديث الاسم ✨
+                </button>
+            </div>
+
+            <!-- أزرار التفاعل السريعة -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mt-6">
+                <!-- زر كبسولة الحظ -->
+                <button onclick="openFortuneCapsule()" class="btn-gold font-bold py-3.5 px-5 rounded-2xl flex items-center justify-center gap-2.5 text-base shadow-lg">
+                    <span class="text-xl">🔮</span>
+                    <span>افتح كبسولة حظك لـ 2027</span>
+                </button>
+
+                <!-- زر إطلاق الاحتفال -->
+                <button onclick="triggerMegaCelebration()" class="bg-deepblue hover:bg-blue-900/80 text-gold-300 border border-gold-400/40 font-bold py-3.5 px-5 rounded-2xl flex items-center justify-center gap-2.5 text-base transition shadow-lg">
+                    <span class="text-xl">🎉</span>
+                    <span>أطلق وابل الاحتفالات!</span>
+                </button>
+            </div>
+
+            <!-- صندوق نتيجة كبسولة الحظ -->
+            <div id="fortune-box" class="hidden mt-6 bg-gradient-to-r from-gold-500/15 via-gold-400/20 to-gold-500/15 border border-gold-400/50 rounded-2xl p-5 text-center transform transition-all duration-500 scale-95 opacity-0">
+                <div class="text-xs uppercase tracking-wider text-gold-300 font-bold mb-1">✨ رسالة الكون لك في 2027 ✨</div>
+                <p id="fortune-text" class="text-lg sm:text-xl font-bold text-white leading-relaxed"></p>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- 3. قسم تخصيص ومشاركة رابط لرفيقك -->
+        <!-- ========================================================= -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8">
+            <div class="flex items-center justify-between cursor-pointer" onclick="toggleShareSection()">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gold-500/20 border border-gold-400/30 flex items-center justify-center text-xl">
+                        🎁
+                    </div>
+                    <div>
+                        <h4 class="text-lg sm:text-xl font-bold text-gold-300">اصنع رابط معايدة باسم رفيقك!</h4>
+                        <p class="text-xs sm:text-sm text-gray-300">اكتب اسم صديقك ورسالتك وانسخ الرابط لترسله له مباشرة</p>
+                    </div>
+                </div>
+                <span id="share-chevron" class="text-gold-400 text-xl transition-transform duration-300">▼</span>
+            </div>
+
+            <!-- نموذج التخصيص -->
+            <div id="share-form-container" class="mt-6 pt-6 border-t border-gold-500/20 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-gold-200 mb-1.5">اسم رفيقك (المستلم) *</label>
+                        <input type="text" id="friend-name-input" placeholder="مثال: أحمد، سارة، أبو حميد..."
+                            class="w-full bg-midnight/80 border border-gold-400/30 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-gold-400">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gold-200 mb-1.5">اسمك أنت (اختياري)</label>
+                        <input type="text" id="sender-name-input" placeholder="مثال: أخوك محمد..."
+                            class="w-full bg-midnight/80 border border-gold-400/30 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-gold-400">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gold-200 mb-1.5">رسالة معايدة خاصة (اختياري)</label>
+                    <textarea id="custom-msg-input" rows="2" placeholder="اتركه فارغاً لاستخدام الرسالة الافتراضية المميزة، أو اكتب رسالتك الخاصة..."
+                        class="w-full bg-midnight/80 border border-gold-400/30 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-gold-400"></textarea>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                    <button onclick="generateAndCopyLink()" class="btn-gold flex-1 font-bold py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 shadow-lg">
+                        <span>🔗 توليد ونسخ الرابط السحري</span>
+                    </button>
+                    <button onclick="previewFriendCard()" class="bg-white/10 hover:bg-white/20 text-white font-semibold py-3.5 px-5 rounded-xl transition text-sm">
+                        👁️ معاينة البطاقة
+                    </button>
+                </div>
+
+                <!-- صندوق عرض الرابط المنسوخ -->
+                <div id="generated-link-box" class="hidden mt-4 p-3.5 bg-midnight/90 border border-emerald-500/40 rounded-xl flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <input type="text" id="generated-url-output" readonly class="w-full bg-transparent text-xs sm:text-sm text-emerald-300 font-mono focus:outline-none text-left" dir="ltr">
+                    <span id="copy-feedback" class="whitespace-nowrap text-xs font-bold bg-emerald-500/20 text-emerald-300 px-3 py-1.5 rounded-lg">
+                        ✅ تم النسخ! أرسله لرفيقك
+                    </span>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- إشعار عائم (Toast Notification) بديل عن alert() -->
+    <div id="toast-notification" class="fixed top-5 right-1/2 translate-x-1/2 z-50 hidden bg-gold-500 text-midnight font-bold px-6 py-3 rounded-2xl shadow-2xl transition-all duration-300 transform -translate-y-4 opacity-0">
+    </div>
+
+    <!-- توقيع المطور في الزاوية السفلية اليمنى -->
+    <footer dir="ltr" class="fixed bottom-4 right-5 z-50 pointer-events-none select-none">
+        <div class="glass-card px-3.5 py-1.5 rounded-full border border-gold-400/25 shadow-lg flex items-center gap-1.5 text-xs sm:text-sm font-medium text-gold-300/85">
+            <span class="text-gold-400 text-xs">✦</span>
+            <span>Created by <strong class="text-gold-400 font-bold tracking-wide">Nawar</strong></span>
+        </div>
+    </footer>
+
+    <script>
+        /* ==========================================================================
+           1. نظام الصوت التفاعلي (Web Audio API) بدون أي ملفات خارجية
+           ========================================================================== */
+        let audioCtx = null;
+        let soundEnabled = true;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        // صوت انفجار ألعاب نارية ناعم وممتع
+        function playFireworkSound() {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                const now = audioCtx.currentTime;
+                
+                // ضوضاء بيضاء للانفجار
+                const bufferSize = audioCtx.sampleRate * 0.4;
+                const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.08));
+                }
+
+                const noise = audioCtx.createBufferSource();
+                noise.buffer = buffer;
+
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.setValueAtTime(600 + Math.random() * 400, now);
+
+                const gain = audioCtx.createGain();
+                gain.gain.setValueAtTime(0.18, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(audioCtx.destination);
+                noise.start(now);
+            } catch (e) { /* تجاهل أخطاء الصوت قبل تفاعل المستخدم */ }
+        }
+
+        // نغمة احتفالية سحرية عند فتح البطاقة أو كبسولة الحظ
+        function playMagicChime() {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51]; // C5, E5, G5, C6, E6
+                notes.forEach((freq, idx) => {
+                    const now = audioCtx.currentTime + idx * 0.08;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now);
+                    
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+                    
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.6);
+                });
+            } catch (e) {}
+        }
+
+        // زر كتم/تشغيل الصوت
+        document.getElementById('sound-toggle').addEventListener('click', (e) => {
+            e.stopPropagation();
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            const label = e.currentTarget.querySelector('span:last-child');
+            if (soundEnabled) {
+                icon.textContent = '🔊';
+                label.textContent = 'الصوت مفعّل';
+                playMagicChime();
+            } else {
+                icon.textContent = '🔇';
+                label.textContent = 'الصوت مكتوم';
+            }
+        });
+
+        /* ==========================================================================
+           2. نظام الكانفاس: النجوم المتلألئة + الألعاب النارية + القصاصات (Confetti)
+           ========================================================================== */
+        const canvas = document.getElementById('fireworks-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // مصفوفات العناصر المتحركة
+        const stars = [];
+        const fireworks = [];
+        const particles = [];
+        const confettis = [];
+
+        // ألوان احتفالية فاخرة
+        const colors = ['#facc15', '#fef08a', '#f59e0b', '#38bdf8', '#f472b6', '#a78bfa', '#34d399', '#ffffff'];
+
+        // إنشاء النجوم في الخلفية
+        for (let i = 0; i < 120; i++) {
+            stars.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                radius: Math.random() * 1.8 + 0.3,
+                alpha: Math.random(),
+                speed: Math.random() * 0.02 + 0.005
+            });
+        }
+
+        // إطلاق صاروخ ألعاب نارية نحو إحداثيات معينة
+        function launchFirework(targetX, targetY, playSound = true) {
+            const startX = width / 2 + (Math.random() - 0.5) * (width * 0.5);
+            const startY = height;
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            
+            fireworks.push({
+                x: startX,
+                y: startY,
+                targetX: targetX,
+                targetY: targetY,
+                color: color,
+                speed: 8 + Math.random() * 4,
+                trail: [],
+                playSound: playSound
+            });
+        }
+
+        // إنشاء جزيئات الانفجار
+        function createExplosion(x, y, color, playSound) {
+            if (playSound) playFireworkSound();
+            const particleCount = 45 + Math.floor(Math.random() * 25);
+            for (let i = 0; i < particleCount; i++) {
+                const angle = (Math.PI * 2 / particleCount) * i + (Math.random() * 0.2);
+                const velocity = Math.random() * 5.5 + 1.5;
+                particles.push({
+                    x: x,
+                    y: y,
+                    vx: Math.cos(angle) * velocity,
+                    vy: Math.sin(angle) * velocity,
+                    color: Math.random() > 0.3 ? color : '#fef08a',
+                    alpha: 1,
+                    decay: Math.random() * 0.018 + 0.012,
+                    size: Math.random() * 2.5 + 1
+                });
+            }
+        }
+
+        // إنشاء قصاصات ورقية (Confetti)
+        function spawnConfetti(amount = 60) {
+            for (let i = 0; i < amount; i++) {
+                confettis.push({
+                    x: Math.random() * width,
+                    y: -20 - Math.random() * 100,
+                    w: Math.random() * 10 + 5,
+                    h: Math.random() * 6 + 3,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    vx: (Math.random() - 0.5) * 4,
+                    vy: Math.random() * 3 + 2,
+                    rotation: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 10
+                });
+            }
+        }
+
+        // حلقة الرسم الرئيسية
+        function animateCanvas() {
+            // مسح تدريجي لترك أثر ضوئي جميل
+            ctx.fillStyle = 'rgba(6, 9, 24, 0.22)';
+            ctx.fillRect(0, 0, width, height);
+
+            // 1. رسم النجوم المتلألئة
+            stars.forEach(star => {
+                star.alpha += star.speed;
+                if (star.alpha > 1 || star.alpha < 0.1) star.speed *= -1;
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(254, 249, 195, ${Math.abs(star.alpha)})`;
+                ctx.fill();
+            });
+
+            // 2. تحديث ورسم صواريخ الألعاب النارية
+            for (let i = fireworks.length - 1; i >= 0; i--) {
+                const fw = fireworks[i];
+                const dx = fw.targetX - fw.x;
+                const dy = fw.targetY - fw.y;
+                const dist = Math.hypot(dx, dy);
+
+                fw.trail.push({ x: fw.x, y: fw.y });
+                if (fw.trail.length > 5) fw.trail.shift();
+
+                if (dist < fw.speed) {
+                    createExplosion(fw.targetX, fw.targetY, fw.color, fw.playSound);
+                    fireworks.splice(i, 1);
+                } else {
+                    fw.x += (dx / dist) * fw.speed;
+                    fw.y += (dy / dist) * fw.speed;
+
+                    ctx.beginPath();
+                    ctx.arc(fw.x, fw.y, 2.5, 0, Math.PI * 2);
+                    ctx.fillStyle = fw.color;
+                    ctx.fill();
+                }
+            }
+
+            // 3. تحديث ورسم شظايا الانفجارات
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.vx *= 0.96;
+                p.vy *= 0.96;
+                p.vy += 0.06; // جاذبية خفيفة
+                p.x += p.vx;
+                p.y += p.vy;
+                p.alpha -= p.decay;
+
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                } else {
+                    ctx.save();
+                    ctx.globalAlpha = p.alpha;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+
+            // 4. تحديث ورسم القصاصات الورقية (Confetti)
+            for (let i = confettis.length - 1; i >= 0; i--) {
+                const c = confettis[i];
+                c.x += c.vx;
+                c.y += c.vy;
+                c.rotation += c.rotSpeed;
+
+                if (c.y > height + 20) {
+                    confettis.splice(i, 1);
+                } else {
+                    ctx.save();
+                    ctx.translate(c.x, c.y);
+                    ctx.rotate((c.rotation * Math.PI) / 180);
+                    ctx.fillStyle = c.color;
+                    ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+                    ctx.restore();
+                }
+            }
+
+            requestAnimationFrame(animateCanvas);
+        }
+
+        // إطلاق ألعاب نارية تلقائية هادئة في الخلفية كل بضع ثوانٍ
+        setInterval(() => {
+            if (document.visibilityState === 'visible') {
+                const rx = width * 0.15 + Math.random() * (width * 0.7);
+                const ry = height * 0.12 + Math.random() * (height * 0.4);
+                launchFirework(rx, ry, false);
+            }
+        }, 2800);
+
+        // النقر في أي مكان في الصفحة يطلق لعبة نارية في موقع النقر
+        document.addEventListener('pointerdown', (e) => {
+            // تجاهل النقر على حقول الإدخال حتى لا يزعج الكتابة
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+            launchFirework(e.clientX, e.clientY, true);
+        });
+
+        /* ==========================================================================
+           3. منطق التطبيق، قراءة URL Parameters، والتفاعل
+           ========================================================================== */
+        const defaultGreeting = "مع بداية عام 2027، حبيت أكون أول من يهنّيك ويدعيلك بسنة مليانة فرح، نجاح، راحة بال، وضحكات ما بتنتهي! وجودك بحياتي هو أحلى نعمة، ويا رب تكون هالسنة فاتحة خير وتحقيق لكل أحلامك وطموحاتك. كل عام وأنت بألف خير! 🥂🌟";
+
+        const fortunes2027 = [
+            "🚀 في 2027: مشروع أو فكرة كانت ببالك رح تنطلق وتنجح بشكل يفاجئ الجميع!",
+            "✈️ في 2027: شنطة السفر رح تنفتح قريباً لوجهة كنت تحلم تزورها من زمان!",
+            "💰 في 2027: أبواب الرزق والبركة رح تنفتحلك من حيث لا تحتسب، جهّز محفظتك!",
+            "😂 في 2027: رح تضحك من قلبك لدرجة تنسيك كل تعب السنين الماضية، وقهوتك دائماً مظبوطة!",
+            "🏆 في 2027: إنجاز كبير رح تفتخر فيه، ورح تكون مصدر إلهام لكل اللي حواليك!",
+            "❤️ في 2027: قلوب طيبة وناس بتشبه روحك الحلوة رح تدخل حياتك وتزيدها نور!",
+            "🌟 في 2027: كل خطوة رح تخطيها رح تكون موفقة، والحظ رح يكون صديقك المفضّل هالسنة!",
+            "☕ في 2027: راحة بال عجيبة، وسنة خالية من الدراما ومليانة إنجازات وروقان!"
+        ];
+
+        // قراءة البيانات من رابط الصفحة عند التحميل
+        function loadFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            const name = params.get('name');
+            const sender = params.get('from');
+            const msg = params.get('msg');
+
+            if (name && name.trim() !== '') {
+                const cleanName = name.trim();
+                document.getElementById('display-name').textContent = cleanName;
+                document.getElementById('welcome-recipient-hint').innerHTML = 
+                    `بطاقة مُعدّة خصيصاً لـ <strong class="text-gold-400">${escapeHTML(cleanName)}</strong> ✨`;
+                document.title = `معايدة خاصة لـ ${cleanName} بمناسبة 2027 ✨`;
+            }
+
+            if (sender && sender.trim() !== '') {
+                document.getElementById('display-sender').textContent = sender.trim();
+                document.getElementById('sender-badge').classList.remove('hidden');
+            }
+
+            if (msg && msg.trim() !== '') {
+                document.getElementById('display-message').textContent = msg.trim();
+            }
+        }
+
+        // حماية النصوص من حقن HTML
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+            }[tag]));
+        }
+
+        // فتح الظرف والانتقال إلى البطاقة
+        function openGreetingCard() {
+            playMagicChime();
+            triggerMegaCelebration();
+
+            const welcomeScreen = document.getElementById('welcome-screen');
+            const cardScreen = document.getElementById('card-screen');
+
+            welcomeScreen.style.opacity = '0';
+            welcomeScreen.style.transform = 'scale(0.9) translateY(-20px)';
+
+            setTimeout(() => {
+                welcomeScreen.classList.add('hidden');
+                cardScreen.classList.remove('hidden');
+                
+                // تفعيل حركة الظهور
+                requestAnimationFrame(() => {
+                    cardScreen.style.opacity = '1';
+                    cardScreen.style.transform = 'translateY(0)';
+                });
+            }, 450);
+        }
+
+        // تحديث سريع للاسم داخل البطاقة
+        function applyQuickName() {
+            const input = document.getElementById('quick-name-input');
+            const val = input.value.trim();
+            if (!val) {
+                showToast('اكتب اسمك أولاً يا غالي 😊');
+                return;
+            }
+            document.getElementById('display-name').textContent = val;
+            input.value = '';
+            playMagicChime();
+            spawnConfetti(40);
+            showToast(`تم تحديث البطاقة باسم ${val} ✨`);
+        }
+
+        // فتح كبسولة الحظ
+        let lastFortuneIndex = -1;
+        function openFortuneCapsule() {
+            playMagicChime();
+            launchFirework(width * 0.3, height * 0.25, true);
+            launchFirework(width * 0.7, height * 0.25, false);
+
+            let idx;
+            do {
+                idx = Math.floor(Math.random() * fortunes2027.length);
+            } while (idx === lastFortuneIndex && fortunes2027.length > 1);
+            lastFortuneIndex = idx;
+
+            const box = document.getElementById('fortune-box');
+            const text = document.getElementById('fortune-text');
+
+            box.classList.remove('hidden');
+            box.style.opacity = '0';
+            box.style.transform = 'scale(0.92)';
+
+            setTimeout(() => {
+                text.textContent = fortunes2027[idx];
+                box.style.opacity = '1';
+                box.style.transform = 'scale(1)';
+            }, 120);
+        }
+
+        // إطلاق وابل من الألعاب النارية والقصاصات الورقية
+        function triggerMegaCelebration() {
+            spawnConfetti(90);
+            for (let i = 0; i < 6; i++) {
+                setTimeout(() => {
+                    const rx = width * 0.15 + Math.random() * (width * 0.7);
+                    const ry = height * 0.15 + Math.random() * (height * 0.35);
+                    launchFirework(rx, ry, i % 2 === 0);
+                }, i * 220);
+            }
+        }
+
+        // طي/فتح قسم المشاركة
+        function toggleShareSection() {
+            const container = document.getElementById('share-form-container');
+            const chevron = document.getElementById('share-chevron');
+            container.classList.toggle('hidden');
+            chevron.style.transform = container.classList.contains('hidden') ? 'rotate(90deg)' : 'rotate(0deg)';
+        }
+
+        // بناء الرابط المخصص
+        function buildCustomURL() {
+            const friendName = document.getElementById('friend-name-input').value.trim();
+            const senderName = document.getElementById('sender-name-input').value.trim();
+            const customMsg = document.getElementById('custom-msg-input').value.trim();
+
+            const url = new URL(window.location.href.split('?')[0]);
+            if (friendName) url.searchParams.set('name', friendName);
+            if (senderName) url.searchParams.set('from', senderName);
+            if (customMsg) url.searchParams.set('msg', customMsg);
+
+            return { url: url.toString(), friendName, senderName, customMsg };
+        }
+
+        // توليد ونسخ الرابط باستخدام document.execCommand('copy')
+        function generateAndCopyLink() {
+            const { url, friendName } = buildCustomURL();
+            if (!friendName) {
+                showToast('⚠️ اكتب اسم رفيقك أولاً ليتم تخصيص الرابط!');
+                document.getElementById('friend-name-input').focus();
+                return;
+            }
+
+            const linkBox = document.getElementById('generated-link-box');
+            const urlOutput = document.getElementById('generated-url-output');
+
+            urlOutput.value = url;
+            linkBox.classList.remove('hidden');
+
+            // نسخ الرابط بطريقة موثوقة داخل الإطارات
+            urlOutput.select();
+            urlOutput.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                playMagicChime();
+                spawnConfetti(35);
+                showToast(`✅ تم نسخ رابط ${friendName}! الصقه في واتساب أو تلغرام`);
+            } catch (err) {
+                showToast('تم إنشاء الرابط! يمكنك نسخه من المربع بالأسفل');
+            }
+        }
+
+        // معاينة البطاقة كما ستظهر للصديق
+        function previewFriendCard() {
+            const { friendName, senderName, customMsg } = buildCustomURL();
+            if (!friendName) {
+                showToast('⚠️ اكتب اسم رفيقك أولاً للمعاينة!');
+                return;
+            }
+
+            document.getElementById('display-name').textContent = friendName;
+            
+            if (senderName) {
+                document.getElementById('display-sender').textContent = senderName;
+                document.getElementById('sender-badge').classList.remove('hidden');
+            } else {
+                document.getElementById('sender-badge').classList.add('hidden');
+            }
+
+            document.getElementById('display-message').textContent = customMsg || defaultGreeting;
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            triggerMegaCelebration();
+            showToast(`👁️ هذه معاينة البطاقة كما ستظهر لـ ${friendName}`);
+        }
+
+        // عرض إشعار عائم أنيق
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            toast.textContent = message;
+            toast.classList.remove('hidden');
+            
+            requestAnimationFrame(() => {
+                toast.style.opacity = '1';
+                toast.style.transform = 'translate(50%, 0)';
+            });
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translate(50%, -16px)';
+                setTimeout(() => toast.classList.add('hidden'), 300);
+            }, 3500);
+        }
+
+        // تشغيل التهيئة عند تحميل الصفحة
+        window.onload = function() {
+            loadFromURL();
+            animateCanvas();
+        };
+    </script>
+</body>
+</html>
