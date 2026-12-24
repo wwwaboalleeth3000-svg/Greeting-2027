@@ -132,12 +132,18 @@
     <!-- زر التحكم بالصوت في الزاوية العلوية -->
     <button id="sound-toggle" aria-label="تبديل الصوت" class="fixed top-4 left-4 z-50 glass-card p-3 rounded-full text-gold-400 hover:text-gold-300 transition-all shadow-lg flex items-center gap-2 text-sm">
         <span id="sound-icon">🔊</span>
-        <span class="hidden sm:inline font-medium">الصوت مفعّل</span>
+        <span class="hidden sm:inline font-medium">الصوت شغّال</span>
     </button>
 
     <!-- تلميح تفاعلي للنقر في أي مكان -->
-    <div class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 pointer-events-none text-xs sm:text-sm text-gold-300/70 bg-midnight/60 px-4 py-1.5 rounded-full border border-gold-500/20 backdrop-blur-sm">
-        ✨ انقر في أي مكان في السماء لإطلاق الألعاب النارية!
+    <div class="fixed bottom-12 sm:bottom-3 left-1/2 -translate-x-1/2 z-40 pointer-events-none text-xs sm:text-sm text-gold-300/70 bg-midnight/60 px-4 py-1.5 rounded-full border border-gold-500/20 backdrop-blur-sm whitespace-nowrap">
+        ✨ اكبس بأي مكان بالسما لتولّع ألعاب نارية!
+    </div>
+
+    <!-- توقيع المصمم في الزاوية اليمينية السفلية -->
+    <div dir="ltr" class="fixed bottom-[14px] right-[16px] z-40 pointer-events-none glass-card px-3.5 py-1.5 rounded-full border border-gold-400/30 shadow-lg flex items-center gap-1.5 opacity-85">
+        <span class="text-gold-400 text-xs">✦</span>
+        <span class="text-xs font-medium tracking-wider text-gold-100/90 font-sans">Created by <strong class="text-gold-400 font-bold">Nawar</strong></span>
     </div>
 
     <!-- ========================================================= -->
@@ -160,19 +166,19 @@
                 </div>
 
                 <span class="inline-block px-4 py-1 rounded-full bg-gold-500/10 border border-gold-400/30 text-gold-300 text-xs sm:text-sm font-semibold mb-4">
-                    دعوة احتفالية خاصة • 2027
+                    حبيت عايدك على طريقتي • 2027
                 </span>
 
                 <h1 class="text-2xl sm:text-4xl font-extrabold font-cairo mb-3 leading-snug">
-                    وصلتك بطاقة معايدة خاصة لعام <span class="text-gold-gradient">2027! ✨</span>
+                    إلك معايدة غير شكل بمناسبة <span class="text-gold-gradient">2027! ✨</span>
                 </h1>
 
                 <p id="welcome-recipient-hint" class="text-gray-300 text-base sm:text-lg mb-8">
-                    هناك رسالة مفاجأة بانتظارك بالداخل...
+                    في رسالة حلوة ومفاجأة صغيرة ناطرتك جوا...
                 </p>
 
                 <button type="button" class="btn-gold font-bold text-lg px-8 py-4 rounded-2xl shadow-xl inline-flex items-center gap-3">
-                    <span>افتح البطاقة الآن</span>
+                    <span>افتح الظرف</span>
                     <span class="text-xl">💌</span>
                 </button>
             </div>
@@ -189,7 +195,7 @@
             <!-- شريط علوي زخرفي -->
             <div class="flex items-center justify-center gap-2 text-gold-400 text-sm font-bold tracking-wider mb-4">
                 <span>✦</span>
-                <span>كل عام وأنت بخير</span>
+                <span>كل عام وأنت بألف خير</span>
                 <span>✦</span>
             </div>
 
@@ -204,26 +210,17 @@
 
             <!-- اسم المستلم -->
             <h3 class="text-2xl sm:text-3xl font-bold mt-4 mb-4 text-white">
-                صديقي الغالي <span id="display-name" class="text-gold-400 underline decoration-gold-500/40 underline-offset-8">يا هبة من الله</span>،
+                يا <span id="display-name" class="text-gold-400 underline decoration-gold-500/40 underline-offset-8">أغلى رفيق</span>،
             </h3>
 
             <!-- نص رسالة المعايدة -->
             <div class="bg-midnight/50 border border-gold-500/20 rounded-2xl p-5 sm:p-6 my-6 text-right sm:text-center relative">
                 <p id="display-message" class="text-gray-100 text-base sm:text-xl leading-relaxed font-medium">
-                    مع بداية عام 2027، حبيت أكون أول من يهنّيك ويدعيلك بسنة مليانة فرح، نجاح، راحة بال، وضحكات ما بتنتهي! وجودك بحياتي هو أحلى نعمة، ويا رب تكون هالسنة فاتحة خير وتحقيق لكل أحلامك وطموحاتك. كل عام وأنت بألف خير! 🥂🌟
+                    مع بداية 2027، حبيت عايدك على طريقتي وقلّك إنو وجودك بحياتي نعمة عنجد! بتمنالك سنة كلها فرح، راحة بال، نجاح، وضحكات من القلب ما تخلص أبداً. إن شاء الله هالسنة بتحقق فيها كلشي ببالك وبتكون أحلى سنة بتمر عليك. ينعاد عليك بالخير دايماً! 🥂🌟
                 </p>
                 <div id="sender-badge" class="hidden mt-4 pt-3 border-t border-gold-500/15 text-sm text-gold-300 font-semibold">
-                    — مُرسلة بكل محبة من: <span id="display-sender"></span> ❤️
+                    — من رفيقك اللي بحبك: <span id="display-sender"></span> ❤️
                 </div>
-            </div>
-
-            <!-- حقل سريع لتغيير الاسم إذا دخل المستخدم بدون رابط مخصص -->
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-2 max-w-md mx-auto mb-6">
-                <input type="text" id="quick-name-input" placeholder="اكتب اسمك لتظهر بطاقتك الخاصة..." 
-                    class="w-full bg-midnight/70 border border-gold-400/30 rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-gold-400 transition">
-                <button onclick="applyQuickName()" class="w-full sm:w-auto whitespace-nowrap bg-gold-500/20 hover:bg-gold-500/30 text-gold-300 border border-gold-400/40 font-semibold px-4 py-2.5 rounded-xl text-sm transition">
-                    تحديث الاسم ✨
-                </button>
             </div>
 
             <!-- أزرار التفاعل السريعة -->
@@ -231,67 +228,67 @@
                 <!-- زر كبسولة الحظ -->
                 <button onclick="openFortuneCapsule()" class="btn-gold font-bold py-3.5 px-5 rounded-2xl flex items-center justify-center gap-2.5 text-base shadow-lg">
                     <span class="text-xl">🔮</span>
-                    <span>افتح كبسولة حظك لـ 2027</span>
+                    <span>شو مخبيتلك 2027؟</span>
                 </button>
 
                 <!-- زر إطلاق الاحتفال -->
                 <button onclick="triggerMegaCelebration()" class="bg-deepblue hover:bg-blue-900/80 text-gold-300 border border-gold-400/40 font-bold py-3.5 px-5 rounded-2xl flex items-center justify-center gap-2.5 text-base transition shadow-lg">
                     <span class="text-xl">🎉</span>
-                    <span>أطلق وابل الاحتفالات!</span>
+                    <span>ولّع الجو ألعاب نارية!</span>
                 </button>
             </div>
 
             <!-- صندوق نتيجة كبسولة الحظ -->
             <div id="fortune-box" class="hidden mt-6 bg-gradient-to-r from-gold-500/15 via-gold-400/20 to-gold-500/15 border border-gold-400/50 rounded-2xl p-5 text-center transform transition-all duration-500 scale-95 opacity-0">
-                <div class="text-xs uppercase tracking-wider text-gold-300 font-bold mb-1">✨ رسالة الكون لك في 2027 ✨</div>
+                <div class="text-xs uppercase tracking-wider text-gold-300 font-bold mb-1">✨ توقعاتك لـ 2027 ✨</div>
                 <p id="fortune-text" class="text-lg sm:text-xl font-bold text-white leading-relaxed"></p>
             </div>
         </div>
 
         <!-- ========================================================= -->
-        <!-- 3. قسم تخصيص ومشاركة رابط لرفيقك -->
+        <!-- 3. قسم تخصيص ومشاركة رابط لرفيقك (مطوي افتراضياً ومخفي عند فتح رابط خاص) -->
         <!-- ========================================================= -->
-        <div class="glass-card rounded-3xl p-6 sm:p-8">
+        <div id="share-card-section" class="glass-card rounded-3xl p-6 sm:p-8">
             <div class="flex items-center justify-between cursor-pointer" onclick="toggleShareSection()">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-gold-500/20 border border-gold-400/30 flex items-center justify-center text-xl">
                         🎁
                     </div>
                     <div>
-                        <h4 class="text-lg sm:text-xl font-bold text-gold-300">اصنع رابط معايدة باسم رفيقك!</h4>
-                        <p class="text-xs sm:text-sm text-gray-300">اكتب اسم صديقك ورسالتك وانسخ الرابط لترسله له مباشرة</p>
+                        <h4 class="text-lg sm:text-xl font-bold text-gold-300">اعمَل رابط معايدة باسم رفيقك</h4>
+                        <p class="text-xs sm:text-sm text-gray-300">اضغط هون لتعمل رابط خاص وتبعته إلو</p>
                     </div>
                 </div>
-                <span id="share-chevron" class="text-gold-400 text-xl transition-transform duration-300">▼</span>
+                <span id="share-chevron" class="text-gold-400 text-xl transition-transform duration-300" style="transform: rotate(90deg);">▼</span>
             </div>
 
-            <!-- نموذج التخصيص -->
-            <div id="share-form-container" class="mt-6 pt-6 border-t border-gold-500/20 space-y-4">
+            <!-- نموذج التخصيص (مطوي افتراضياً) -->
+            <div id="share-form-container" class="hidden mt-6 pt-6 border-t border-gold-500/20 space-y-4">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-sm font-semibold text-gold-200 mb-1.5">اسم رفيقك (المستلم) *</label>
-                        <input type="text" id="friend-name-input" placeholder="مثال: أحمد، سارة، أبو حميد..."
-                            class="w-full bg-midnight/80 border border-gold-400/30 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-gold-400">
+                        <label class="block text-sm font-semibold text-gold-200 mb-1.5">اسم رفيقك</label>
+                        <input type="text" id="friend-name-input"
+                            class="w-full bg-midnight/80 border border-gold-400/30 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold-400">
                     </div>
                     <div>
-                        <label class="block text-sm font-semibold text-gold-200 mb-1.5">اسمك أنت (اختياري)</label>
-                        <input type="text" id="sender-name-input" placeholder="مثال: أخوك محمد..."
-                            class="w-full bg-midnight/80 border border-gold-400/30 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-gold-400">
+                        <label class="block text-sm font-semibold text-gold-200 mb-1.5">اسمك (اختياري)</label>
+                        <input type="text" id="sender-name-input"
+                            class="w-full bg-midnight/80 border border-gold-400/30 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold-400">
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-sm font-semibold text-gold-200 mb-1.5">رسالة معايدة خاصة (اختياري)</label>
-                    <textarea id="custom-msg-input" rows="2" placeholder="اتركه فارغاً لاستخدام الرسالة الافتراضية المميزة، أو اكتب رسالتك الخاصة..."
-                        class="w-full bg-midnight/80 border border-gold-400/30 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-gold-400"></textarea>
+                    <label class="block text-sm font-semibold text-gold-200 mb-1.5">رسالتك الخاصة (اختياري)</label>
+                    <textarea id="custom-msg-input" rows="2"
+                        class="w-full bg-midnight/80 border border-gold-400/30 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold-400"></textarea>
                 </div>
 
                 <div class="flex flex-col sm:flex-row gap-3 pt-2">
                     <button onclick="generateAndCopyLink()" class="btn-gold flex-1 font-bold py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 shadow-lg">
-                        <span>🔗 توليد ونسخ الرابط السحري</span>
+                        <span>🔗 انسخ الرابط وابعته</span>
                     </button>
                     <button onclick="previewFriendCard()" class="bg-white/10 hover:bg-white/20 text-white font-semibold py-3.5 px-5 rounded-xl transition text-sm">
-                        👁️ معاينة البطاقة
+                        👁️ شوف كيف رح تطلع
                     </button>
                 </div>
 
@@ -299,7 +296,7 @@
                 <div id="generated-link-box" class="hidden mt-4 p-3.5 bg-midnight/90 border border-emerald-500/40 rounded-xl flex flex-col sm:flex-row items-center justify-between gap-3">
                     <input type="text" id="generated-url-output" readonly class="w-full bg-transparent text-xs sm:text-sm text-emerald-300 font-mono focus:outline-none text-left" dir="ltr">
                     <span id="copy-feedback" class="whitespace-nowrap text-xs font-bold bg-emerald-500/20 text-emerald-300 px-3 py-1.5 rounded-lg">
-                        ✅ تم النسخ! أرسله لرفيقك
+                        ✅ انتسخ! ابعته لرفيقك
                     </span>
                 </div>
             </div>
@@ -310,14 +307,6 @@
     <!-- إشعار عائم (Toast Notification) بديل عن alert() -->
     <div id="toast-notification" class="fixed top-5 right-1/2 translate-x-1/2 z-50 hidden bg-gold-500 text-midnight font-bold px-6 py-3 rounded-2xl shadow-2xl transition-all duration-300 transform -translate-y-4 opacity-0">
     </div>
-
-    <!-- توقيع المطور في الزاوية السفلية اليمنى -->
-    <footer dir="ltr" class="fixed bottom-4 right-5 z-50 pointer-events-none select-none">
-        <div class="glass-card px-3.5 py-1.5 rounded-full border border-gold-400/25 shadow-lg flex items-center gap-1.5 text-xs sm:text-sm font-medium text-gold-300/85">
-            <span class="text-gold-400 text-xs">✦</span>
-            <span>Created by <strong class="text-gold-400 font-bold tracking-wide">Nawar</strong></span>
-        </div>
-    </footer>
 
     <script>
         /* ==========================================================================
@@ -402,7 +391,7 @@
             const label = e.currentTarget.querySelector('span:last-child');
             if (soundEnabled) {
                 icon.textContent = '🔊';
-                label.textContent = 'الصوت مفعّل';
+                label.textContent = 'الصوت شغّال';
                 playMagicChime();
             } else {
                 icon.textContent = '🔇';
@@ -603,17 +592,17 @@
         /* ==========================================================================
            3. منطق التطبيق، قراءة URL Parameters، والتفاعل
            ========================================================================== */
-        const defaultGreeting = "مع بداية عام 2027، حبيت أكون أول من يهنّيك ويدعيلك بسنة مليانة فرح، نجاح، راحة بال، وضحكات ما بتنتهي! وجودك بحياتي هو أحلى نعمة، ويا رب تكون هالسنة فاتحة خير وتحقيق لكل أحلامك وطموحاتك. كل عام وأنت بألف خير! 🥂🌟";
+        const defaultGreeting = "مع بداية 2027، حبيت عايدك على طريقتي وقلّك إنو وجودك بحياتي نعمة عنجد! بتمنالك سنة كلها فرح، راحة بال، نجاح، وضحكات من القلب ما تخلص أبداً. إن شاء الله هالسنة بتحقق فيها كلشي ببالك وبتكون أحلى سنة بتمر عليك. ينعاد عليك بالخير دايماً! 🥂🌟";
 
         const fortunes2027 = [
-            "🚀 في 2027: مشروع أو فكرة كانت ببالك رح تنطلق وتنجح بشكل يفاجئ الجميع!",
-            "✈️ في 2027: شنطة السفر رح تنفتح قريباً لوجهة كنت تحلم تزورها من زمان!",
-            "💰 في 2027: أبواب الرزق والبركة رح تنفتحلك من حيث لا تحتسب، جهّز محفظتك!",
-            "😂 في 2027: رح تضحك من قلبك لدرجة تنسيك كل تعب السنين الماضية، وقهوتك دائماً مظبوطة!",
-            "🏆 في 2027: إنجاز كبير رح تفتخر فيه، ورح تكون مصدر إلهام لكل اللي حواليك!",
-            "❤️ في 2027: قلوب طيبة وناس بتشبه روحك الحلوة رح تدخل حياتك وتزيدها نور!",
-            "🌟 في 2027: كل خطوة رح تخطيها رح تكون موفقة، والحظ رح يكون صديقك المفضّل هالسنة!",
-            "☕ في 2027: راحة بال عجيبة، وسنة خالية من الدراما ومليانة إنجازات وروقان!"
+            "🚀 بـ 2027: في شغلة أو مشروع ببالك رح يمشي ويضرب ضربة معلم تفاجئ الكل!",
+            "✈️ بـ 2027: حضّر شنطتك! في سفرة حلوة قريبة عبالك من زمان رح تصير عنجد!",
+            "💰 بـ 2027: الرزق رح يفتحلك أبوابه من حيث لا تحتسب، شكلك رح تدعّمنا قريباً!",
+            "😂 بـ 2027: رح تضحك من قلبك لدرجة تنسى كل وجع الراس القديم، وقهوتك دايماً مظبوطة!",
+            "🏆 بـ 2027: في إنجاز كبير رح تنبسط فيه وترفع راسك، وكلنا رح نفخر فيك!",
+            "❤️ بـ 2027: ناس طيبة وقلوبها صافية متلك رح تقرب منك وتزيد حياتك نور!",
+            "🌟 بـ 2027: الحظ رح يوقف بصفّك هالسنة، وأي خطوة رح تخطيها رح تكون موفقة بإذن الله!",
+            "☕ بـ 2027: سنة رايقة كتير، بلا دراما وبلا وجع راس، بس روقان وإنجازات حلوة!"
         ];
 
         // قراءة البيانات من رابط الصفحة عند التحميل
@@ -623,11 +612,25 @@
             const sender = params.get('from');
             const msg = params.get('msg');
 
+            // إذا كان الرابط مخصصاً (فيه أي بارامتر)، نخفي قسم إنشاء الرابط تماماً
+            const isCustomLink = Boolean(
+                (name && name.trim() !== '') ||
+                (sender && sender.trim() !== '') ||
+                (msg && msg.trim() !== '')
+            );
+
+            if (isCustomLink) {
+                const shareSection = document.getElementById('share-card-section');
+                if (shareSection) {
+                    shareSection.classList.add('hidden');
+                }
+            }
+
             if (name && name.trim() !== '') {
                 const cleanName = name.trim();
                 document.getElementById('display-name').textContent = cleanName;
                 document.getElementById('welcome-recipient-hint').innerHTML = 
-                    `بطاقة مُعدّة خصيصاً لـ <strong class="text-gold-400">${escapeHTML(cleanName)}</strong> ✨`;
+                    `بطاقة معمولة خصيصاً إلك يا <strong class="text-gold-400">${escapeHTML(cleanName)}</strong> ✨`;
                 document.title = `معايدة خاصة لـ ${cleanName} بمناسبة 2027 ✨`;
             }
 
@@ -669,21 +672,6 @@
                     cardScreen.style.transform = 'translateY(0)';
                 });
             }, 450);
-        }
-
-        // تحديث سريع للاسم داخل البطاقة
-        function applyQuickName() {
-            const input = document.getElementById('quick-name-input');
-            const val = input.value.trim();
-            if (!val) {
-                showToast('اكتب اسمك أولاً يا غالي 😊');
-                return;
-            }
-            document.getElementById('display-name').textContent = val;
-            input.value = '';
-            playMagicChime();
-            spawnConfetti(40);
-            showToast(`تم تحديث البطاقة باسم ${val} ✨`);
         }
 
         // فتح كبسولة الحظ
@@ -751,7 +739,7 @@
         function generateAndCopyLink() {
             const { url, friendName } = buildCustomURL();
             if (!friendName) {
-                showToast('⚠️ اكتب اسم رفيقك أولاً ليتم تخصيص الرابط!');
+                showToast('⚠️ اكتب اسم رفيقك أول شي!');
                 document.getElementById('friend-name-input').focus();
                 return;
             }
@@ -769,9 +757,9 @@
                 document.execCommand('copy');
                 playMagicChime();
                 spawnConfetti(35);
-                showToast(`✅ تم نسخ رابط ${friendName}! الصقه في واتساب أو تلغرام`);
+                showToast(`✅ انتسخ رابط ${friendName}! ابعتله ياه هلق`);
             } catch (err) {
-                showToast('تم إنشاء الرابط! يمكنك نسخه من المربع بالأسفل');
+                showToast('انعمل الرابط! فيك تنسخه من المربع تحت');
             }
         }
 
@@ -779,7 +767,7 @@
         function previewFriendCard() {
             const { friendName, senderName, customMsg } = buildCustomURL();
             if (!friendName) {
-                showToast('⚠️ اكتب اسم رفيقك أولاً للمعاينة!');
+                showToast('⚠️ اكتب اسم رفيقك أول شي لتشوف كيف رح تطلع!');
                 return;
             }
 
@@ -796,7 +784,7 @@
             
             window.scrollTo({ top: 0, behavior: 'smooth' });
             triggerMegaCelebration();
-            showToast(`👁️ هذه معاينة البطاقة كما ستظهر لـ ${friendName}`);
+            showToast(`👁️ هيك رح تطلع البطاقة عند ${friendName}`);
         }
 
         // عرض إشعار عائم أنيق
